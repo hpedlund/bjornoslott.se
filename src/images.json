@@ -1,0 +1,398 @@
+{
+ "slottet": {
+  "width": 4032,
+  "height": 3024,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "slottet-alle": {
+  "width": 800,
+  "height": 490,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "logen-dukad": {
+  "width": 6044,
+  "height": 4029,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "logen-tak": {
+  "width": 854,
+  "height": 854,
+  "widths": [
+   480,
+   854
+  ]
+ },
+ "logen-utsikt": {
+  "width": 6079,
+  "height": 4053,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "vigsel-vid-vattnet": {
+  "width": 5977,
+  "height": 3985,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "brudbukett": {
+  "width": 5919,
+  "height": 3946,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "bordsdukning": {
+  "width": 6066,
+  "height": 4044,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "ryttare-och-hast": {
+  "width": 700,
+  "height": 394,
+  "widths": [
+   480,
+   700
+  ]
+ },
+ "sjoutsikt": {
+  "width": 2016,
+  "height": 1512,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "paddock": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "hopptraning": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "ridhuset-ute": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "ridhuset-inne": {
+  "width": 992,
+  "height": 664,
+  "widths": [
+   480,
+   960,
+   992
+  ]
+ },
+ "hinderbana": {
+  "width": 566,
+  "height": 314,
+  "widths": [
+   480,
+   566
+  ]
+ },
+ "stallet": {
+  "width": 640,
+  "height": 427,
+  "widths": [
+   480,
+   640
+  ]
+ },
+ "lusthuset": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "fagelhuset": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "paviljongen": {
+  "width": 1280,
+  "height": 960,
+  "widths": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "utsikt-revsudden": {
+  "width": 1280,
+  "height": 960,
+  "widths": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "vartrad": {
+  "width": 1280,
+  "height": 960,
+  "widths": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "hagen": {
+  "width": 1280,
+  "height": 960,
+  "widths": [
+   480,
+   960,
+   1280
+  ]
+ },
+ "tradgardsgunga": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "infartsvag": {
+  "width": 3072,
+  "height": 4608,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "pooldorr": {
+  "width": 960,
+  "height": 1280,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "poolen": {
+  "width": 637,
+  "height": 462,
+  "widths": [
+   480,
+   637
+  ]
+ },
+ "flygeln-kvall": {
+  "width": 4608,
+  "height": 3072,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "flygeln-entre": {
+  "width": 3648,
+  "height": 2736,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "gula-huset": {
+  "width": 3805,
+  "height": 1998,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "lusthus-bryggan": {
+  "width": 1296,
+  "height": 968,
+  "widths": [
+   480,
+   960,
+   1296
+  ]
+ },
+ "lagenhet-d-vedspis": {
+  "width": 3648,
+  "height": 2736,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "lagenhet-d-sovrum-3": {
+  "width": 2432,
+  "height": 1066,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "lagenhet-d-vardagsrum": {
+  "width": 3648,
+  "height": 2736,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "damtidning-1": {
+  "width": 1700,
+  "height": 2338,
+  "widths": [
+   480,
+   960,
+   1700
+  ]
+ },
+ "damtidning-2": {
+  "width": 1700,
+  "height": 2338,
+  "widths": [
+   480,
+   960,
+   1700
+  ]
+ },
+ "damtidning-3": {
+  "width": 1700,
+  "height": 2338,
+  "widths": [
+   480,
+   960,
+   1700
+  ]
+ },
+ "lusthus-bok": {
+  "width": 2431,
+  "height": 3347,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "lusthus-orangeriet": {
+  "width": 2206,
+  "height": 3138,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "lusthus-lokvind": {
+  "width": 2302,
+  "height": 3235,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "portratt": {
+  "width": 160,
+  "height": 195,
+  "widths": [
+   160
+  ]
+ },
+ "logen-kvall": {
+  "width": 1000,
+  "height": 1500,
+  "widths": [
+   480,
+   960,
+   1000
+  ]
+ },
+ "logen-runda-bord": {
+  "width": 2016,
+  "height": 1512,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "logen-honnorsbord": {
+  "width": 2016,
+  "height": 1512,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "vigselplats": {
+  "width": 2016,
+  "height": 1512,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "hast-i-hagen": {
+  "width": 2089,
+  "height": 2089,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+<!--{
+  "title": "Inloggning för stallkunder – Björnö Slott",
+  "description": "Stallkunder hos Björnö Slott loggar in här för att se insläpp, foderstater, scheman och annat.",
+  "h1": "Inloggning för stallkunder",
+  "lead": "Se insläpp, foderstater, scheman och annat. Du loggar in i systemet Hippocrates."
+}-->
+<section class="band">
+  <form class="login" action="https://cloud.hippocrates.se/applogin.php" method="post" target="CSC">
+    <label>Användarnamn <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" required></label>
+    <label>Lösenord <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <input name="company" type="hidden" value="DRAB">
+    <button class="button">Logga in</button>
+  </form>
+</section>
