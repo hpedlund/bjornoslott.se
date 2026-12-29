@@ -54,6 +54,7 @@ function venue(config) {
     '@id': `${config.url}/#bjornoslott`,
     name: 'Björnö Slott',
     legalName: 'Björnö Slott AB',
+    taxID: '556788-6360',
     url: `${config.url}/`,
     image: `${config.url}/img/dela.jpg`,
     logo: `${config.url}/img/logotyp.png`,
@@ -140,6 +141,7 @@ ${body.trim()}
   <div>
     <h2>Björnö Slott</h2>
     <p>Björnö Säteri 101<br>395 98 Läckeby</p>
+    <p>Björnö Slott AB<br>Org.nr 556788-6360</p>
     <p><a href="/hitta-hit/">Hitta hit</a></p>
   </div>
   <div>
