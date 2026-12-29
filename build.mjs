@@ -33,6 +33,21 @@ const priceTable = `<table id="priser">
     <tbody></tbody>
   </table>`;
 
+// Adds up a wedding. Stays hidden until the prices have been read
+const calculator = `<form class="calculator" id="raknare" hidden>
+    <h2>Räkna ut ert pris</h2>
+    <div class="fields">
+      <label>Säsong <select name="year"></select></label>
+      <label>Antal gäster <input name="guests" type="number" inputmode="numeric" min="1" max="350" step="1" value="100" required></label>
+      <label data-tillval="gasolvärmare">Gasolvärmare, antal <input name="heaters" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" required></label>
+      <label class="check"><input name="lusthuset" type="checkbox"> Bröllopsnatt i Lusthuset</label>
+    </div>
+    <div aria-live="polite">
+      <table><tbody></tbody><tfoot><tr><th scope="row">Totalt</th><td class="num"></td></tr></tfoot></table>
+      <p class="note"></p>
+    </div>
+  </form>`;
+
 const contactForm = config.tallyFormId
   ? `<iframe class="form" id="tally" src="https://tally.so/embed/${config.tallyFormId}?dynamicHeight=1&amp;alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1" title="Kontaktformulär"></iframe>
      <p><a href="https://tally.so/r/${config.tallyFormId}">Syns inte formuläret? Öppna det i ett eget fönster.</a></p>`
@@ -66,6 +81,7 @@ for (const file of files(at('src/pages')).sort()) {
     .replace(/<photo\s([^>]*)>/g, (_, a) => photo(attrs(a)))
     .replace(/<price\s([^>]*)>/g, (_, a) => price(attrs(a)))
     .replace('<price-table>', priceTable)
+    .replace('<price-calculator>', calculator)
     .replace(/<prices>([\s\S]*?)<\/prices>/g, (_, inner) => pricesBlock(inner))
     .replace('<wedding-next>', wedding)
     .replace('<contact-form>', contactForm)
