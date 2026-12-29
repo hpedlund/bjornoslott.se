@@ -47,7 +47,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* A photo across the whole page with the text in its lower left corner */
 .intro,.scene{position:relative;display:grid;align-items:end;background:var(--manor);color:#fff;height:clamp(440px,68vh,660px)}
-.intro::after,.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 105% at 0 100%,#10202cf0 25%,#10202cb3 52%,#10202c00)}
+.intro::after,.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 105% at 0 100%,#10202cd0 25%,#10202c8c 52%,#10202c00)}
 .intro-text,.scene>div{position:relative;z-index:1;padding:44px var(--gutter)}
 .scene p{font-size:clamp(20px,1.7vw,23px);line-height:1.45;margin-top:14px;max-width:38ch}
 .intro-text,.scene>div{text-shadow:0 1px 12px #10202ccc}

@@ -77,15 +77,6 @@
    700
   ]
  },
- "sjoutsikt": {
-  "width": 2016,
-  "height": 1512,
-  "widths": [
-   480,
-   960,
-   1920
-  ]
- },
  "paddock": {
   "width": 4608,
   "height": 3072,
@@ -377,27 +368,9 @@
    1920
   ]
  },
- "vigselplats": {
-  "width": 2016,
-  "height": 1512,
-  "widths": [
-   480,
-   960,
-   1920
-  ]
- },
  "hast-i-hagen": {
   "width": 2089,
   "height": 2089,
-  "widths": [
-   480,
-   960,
-   1920
-  ]
- },
- "brudpar-i-parken": {
-  "width": 2184,
-  "height": 1717,
   "widths": [
    480,
    960,
@@ -647,9 +620,27 @@
    1920
   ]
  },
- "vigselplats-utsikt": {
-  "width": 2384,
-  "height": 1541,
+ "vigsel-i-parken": {
+  "width": 2016,
+  "height": 1512,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "vigselbage": {
+  "width": 1512,
+  "height": 2016,
+  "widths": [
+   480,
+   960,
+   1512
+  ]
+ },
+ "vigselbankar": {
+  "width": 2016,
+  "height": 1512,
   "widths": [
    480,
    960,
