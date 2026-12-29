@@ -78,7 +78,7 @@ function calculator(form, prices) {
   form.querySelector('[data-tillval]').hidden = !prices.has('gasolvärmare');
   const [body, total, note] = ['tbody', 'tfoot td', '.note'].map((s) => form.querySelector(s));
   const update = () => {
-    const bad = !guests.checkValidity() ? 'Skriv antalet gäster, från 1 till 350.'
+    const bad = !guests.checkValidity() ? 'Skriv antalet gäster, från 1 till 180.'
       : !heaters.checkValidity() ? 'Skriv antalet gasolvärmare, från 0 till 50.' : '';
     form.querySelector('table').hidden = !!bad;
     note.textContent = bad;

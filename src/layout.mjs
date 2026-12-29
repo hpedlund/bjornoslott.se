@@ -59,9 +59,9 @@ function venue(config) {
     url: `${config.url}/`,
     image: `${config.url}/img/dela.jpg`,
     logo: `${config.url}/img/logotyp.png`,
-    description: 'Bröllopslokal för upp till 350 gäster, helinackordering för hästar och boende vid vattnet strax norr om Kalmar.',
+    description: 'Bröllopslokal för upp till 180 gäster, helinackordering för hästar och boende vid vattnet strax norr om Kalmar.',
     telephone: ['+46703312003', '+46703312004'],
-    maximumAttendeeCapacity: 350,
+    maximumAttendeeCapacity: 180,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Björnö Säteri 101',

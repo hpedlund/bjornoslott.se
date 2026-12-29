@@ -39,7 +39,7 @@ const calculator = `<form class="calculator" id="raknare" hidden>
     <h2>Räkna ut ert pris</h2>
     <div class="fields">
       <label>Säsong <select name="year"></select></label>
-      <label>Antal gäster <input name="guests" type="number" inputmode="numeric" min="1" max="350" step="1" value="100" required></label>
+      <label>Antal gäster <input name="guests" type="number" inputmode="numeric" min="1" max="180" step="1" value="100" required></label>
       <label data-tillval="gasolvärmare">Gasolvärmare, antal <input name="heaters" type="number" inputmode="numeric" min="0" max="50" step="1" value="0" required></label>
       <label class="check"><input name="lusthuset" type="checkbox"> Bröllopsnatt i Lusthuset</label>
     </div>
@@ -130,7 +130,7 @@ ${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
 // A plain summary for AI services, made from the pages' own titles and descriptions
 writeFileSync(at('dist/llms.txt'), `# Björnö Slott
 
-> Bröllopslokal för upp till 350 gäster, helinackordering för hästar och lägenheter vid vattnet strax norr om Kalmar.
+> Bröllopslokal för upp till 180 gäster, helinackordering för hästar och lägenheter vid vattnet strax norr om Kalmar.
 
 Adress: Björnö Säteri 101, 395 98 Läckeby. Telefon: 070-331 20 03 (Sofia Edlund), 070-331 20 04 (Dan Edlund).
 
