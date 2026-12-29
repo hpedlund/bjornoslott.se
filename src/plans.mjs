@@ -32,8 +32,8 @@ const barn = [
 const PLANS = {
   oversikt: {
     turnedScale: 1.4,
-    text: 'Skiss över logen och gården. Logen är ett långt rum med scen i ena kortänden och portar på båda långsidorna. På gården står ett träd med ljusslingor. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord, kyl, frys och arbetsbänk. Köket har en dörr till logen och en dörr ut. Längre bort i flygeln finns ett förråd och tre toaletter, två mindre och en större, med egen dörr från gården.',
-    area: [-265, -590, 1378, 957],
+    text: 'Skiss över logen och innergården. Logen är ett långt rum med scen i ena kortänden och portar på båda långsidorna. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord, kyl, frys och arbetsbänk. Köket har en dörr till logen och en dörr ut. Längre bort i flygeln finns ett förråd och tre toaletter, två mindre och en större, med egen dörr från innergården.',
+    area: [-265, -427, 1378, 794],
     boxes: [
       box(-251, -413, 250, 766, 'other'),
       box(-216, -327, 62, 143, 'room', 'WC', 34),
@@ -57,9 +57,8 @@ const PLANS = {
       box(-170, 346, 86, 14, 'door'),
       box(160, 90, 400, 170, 'text', ['Logen', '300 m²'], 44),
       box(480, -90, 240, 60, 'text', 'Port', 34),
-      box(60, -330, 380, 100, 'text', 'Gården', 44),
+      box(300, -290, 420, 100, 'text', 'Innergården', 44),
     ],
-    tree: { x: 739, y: -478, r: 98, label: ['Träd med', 'ljusslingor'], size: 30 },
   },
   mindre: {
     text: 'Skiss över ett mindre bröllop. Närmast scenen står nio runda bord. I mitten, innanför porten, finns kaffe och dessert. I andra halvan finns dansgolv, lounge, gästbok, fotohörna och bar.',
@@ -81,7 +80,7 @@ const PLANS = {
   },
 };
 
-function draw({ text, area, boxes, tables = [], boards = [], tree, turnedScale = 1 }, turned) {
+function draw({ text, area, boxes, tables = [], boards = [], turnedScale = 1 }, turned) {
   const scale = turned ? turnedScale : 1;
   const n = (v) => +v.toFixed(1);
   const at = (x, y) => (turned ? [n(y), n(LENGTH - x)] : [n(x), n(y)]);
@@ -106,11 +105,9 @@ function draw({ text, area, boxes, tables = [], boards = [], tree, turnedScale =
     });
     return `${chairs.join('')}<circle class="table" cx="${cx}" cy="${cy}" r="${TABLE}"/>`;
   });
-  const [tx, ty] = tree ? at(tree.x, tree.y) : [];
-  const crown = tree ? `<circle class="tree" cx="${tx}" cy="${ty}" r="${tree.r}"/>${label(tree.label, tx, ty, tree.size * (turned ? 1.2 : 1))}` : '';
   const [ax, ay, aw, ah] = area;
   const v = rect({ x: ax, y: ay, w: aw, h: ah });
-  return `<svg class="plan ${turned ? 'tall' : 'long'}" viewBox="${v.x} ${v.y} ${v.w} ${v.h}" role="img" aria-label="${text}">${shapes.join('')}${seats.join('')}${benches.join('')}${crown}</svg>`;
+  return `<svg class="plan ${turned ? 'tall' : 'long'}" viewBox="${v.x} ${v.y} ${v.w} ${v.h}" role="img" aria-label="${text}">${shapes.join('')}${seats.join('')}${benches.join('')}</svg>`;
 }
 
 export const floorPlan = (name) => draw(PLANS[name], false) + draw(PLANS[name], true);
