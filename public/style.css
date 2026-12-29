@@ -45,13 +45,22 @@ a:hover{text-decoration-thickness:2px}
 .hero p{font-size:clamp(20px,1.9vw,25px);line-height:1.4;max-width:34ch;margin-top:16px}
 .hero h1{max-width:15ch}
 
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--manor);color:#fff;height:440px}
-.intro-text{padding:40px clamp(24px,4vw,64px) 40px var(--gutter);align-self:center}
+/* A photo across the whole page with the text in its lower left corner */
+.intro,.scene{position:relative;display:grid;align-items:end;background:var(--manor);color:#fff;height:clamp(440px,68vh,660px)}
+.intro::after,.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 105% at 0 100%,#10202cf0 25%,#10202cb3 52%,#10202c00)}
+.intro-text,.scene>div{position:relative;z-index:1;padding:44px var(--gutter)}
+.scene p{font-size:clamp(20px,1.7vw,23px);line-height:1.45;margin-top:14px;max-width:38ch}
+.intro-text,.scene>div{text-shadow:0 1px 12px #10202ccc}
+.scene a:not(.button){color:#fff}
+.scene h2{font-size:clamp(32px,4vw,52px)}
 .intro-text p{font-size:clamp(20px,1.7vw,23px);line-height:1.45;margin-top:18px;max-width:40ch}
 .intro h1{font-size:clamp(36px,4.6vw,60px);overflow-wrap:break-word;hyphens:manual}
-.intro img{width:100%;height:440px;object-fit:cover}
-.intro.low img{object-position:50% 88%}
+.intro img,.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro.low img,.scene.low img{object-position:50% 78%}
+.intro.bottom-right img{object-position:100% 94%}
 .intro.plain{display:block;height:auto}
+.intro.plain::after{content:none}
+.intro.plain .intro-text{text-shadow:none}
 .section-menu{border-top:1px solid var(--line);padding-inline:var(--gutter)}
 .section-menu ul{display:flex;flex-wrap:wrap;gap:0 28px}
 
@@ -64,12 +73,23 @@ a:hover{text-decoration-thickness:2px}
 .pale{background:var(--manor-pale)}
 .manor{background:var(--manor);color:#fff}
 .manor a:not(.button){color:#fff}
-.manor :focus-visible,.bottom :focus-visible,.hero :focus-visible,.dates .ledig :focus-visible{outline-color:#fff}
+.manor :focus-visible,.bottom :focus-visible,.hero :focus-visible,.intro :focus-visible,.scene :focus-visible,.dates .ledig :focus-visible{outline-color:#fff}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .band>.split{margin-top:0}
 .split.start{align-items:start}
 .split img{width:100%;max-height:620px;object-fit:cover}
 .status{padding-block:26px}
+
+/* A large photo with a smaller one laid over its corner */
+.pair{position:relative;padding-bottom:clamp(36px,5vw,76px)}
+.pair img{object-fit:cover}
+.split .pair img:first-child{width:88%;aspect-ratio:4/3}
+.split .pair img+img{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:4/5;border:solid #fff;border-width:10px 0 0 10px}
+.split .pair.left img:first-child{margin-left:12%}
+.split .pair.left img+img{right:auto;left:0;border-width:10px 10px 0 0}
+.pale .pair img+img{border-color:var(--manor-pale)}
+.wide-text{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.wide-text.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 
 .button{display:inline-block;background:var(--window);color:#fff;text-decoration:none;font:500 19px/1.2 "Alegreya Sans",sans-serif;padding:14px 24px;border:0;border-radius:3px;cursor:pointer}
 .button:hover{background:#6d2015}
@@ -103,6 +123,7 @@ a:hover{text-decoration-thickness:2px}
 figure{margin:0}
 .photos figure{grid-column:span 4}
 .photos .wide{grid-column:span 8}
+.photos .low img{object-position:50% 100%}
 .photos .half{grid-column:span 6}
 .photos img{width:100%;height:clamp(220px,27vw,420px);object-fit:cover}
 .photos .whole img{object-fit:contain;background:var(--manor-pale)}
@@ -160,6 +181,7 @@ blockquote p+p{margin-top:16px}
 .bottom li{padding-block:3px}
 
 @media(max-width:860px){
+  .photos .alone{grid-column:1/-1}
   .menu{display:none}
   .menu-small{display:block}
   .menu-small summary{list-style:none;cursor:pointer;padding:10px 18px;border:1px solid var(--ink);border-radius:3px;font-weight:500}
@@ -172,10 +194,13 @@ blockquote p+p{margin-top:16px}
   .menu-small a[aria-current]{color:var(--window)}
   .menu-small a:hover,.menu-small a:active{background:var(--manor);color:#fff}
   .logo img{width:124px}
-  .intro,.split{grid-template-columns:minmax(0,1fr)}
-  .intro-text{padding:32px var(--gutter)}
-  .intro{height:auto}
-  .intro img{height:62vw}
+  .split,.wide-text.flip{grid-template-columns:minmax(0,1fr)}
+  .flip>.pair,.flip>img{order:1}
+  .intro,.scene{display:block;height:auto}
+  .intro::after,.scene::after{content:none}
+  .intro-text,.scene>div{padding:30px var(--gutter) 34px}
+  .intro img,.scene img{position:static;height:72vw}
+  .intro{display:flex;flex-direction:column-reverse}
   .section-menu ul{gap:0 22px}
   .contact{row-gap:36px}
   .contact .message{grid-area:auto}

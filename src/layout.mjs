@@ -95,9 +95,9 @@ export function layout({ page, body, config, photo, esc }) {
     ? `<nav class="section-menu" aria-label="I den här avdelningen"><ul>${menu(SECTIONS[section], page.path, PARENTS[page.path])}</ul></nav>`
     : '';
   const intro = page.home ? '' : `
-<header class="intro${page.photo ? '' : ' plain'}${page.photoLow ? ' low' : ''}">
+<header class="intro${page.photo ? '' : ' plain'}${page.photoFocus ? ` ${page.photoFocus}` : ''}">
   <div class="intro-text"><h1>${page.h1}</h1>${page.lead ? `<p>${page.lead}</p>` : ''}</div>
-  ${page.photo ? photo({ name: page.photo, alt: page.photoAlt, eager: true }) : ''}
+  ${page.photo ? photo({ name: page.photo, alt: page.photoAlt, sizes: '100vw', eager: true }) : ''}
 </header>`;
 
   return `<!doctype html>
