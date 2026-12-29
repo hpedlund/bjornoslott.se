@@ -41,6 +41,8 @@ Prices come from the Google Sheet "Priser" and are never stored here. Visitors' 
 
 Pages use prices with `<price of="2027">`, `<price of="2027" get="min">` and `<price-table>`, inside `<prices>...</prices>`. If the sheet can't be read, or a price in the block is missing, visitors see a message asking them to get in touch. Passed seasons are hidden from the table.
 
+`<price-calculator>` adds up a wedding from the season, `Bokningsavgift`, `Gasolvärmare` and `Lusthuset` in the same sheet. While `Lusthuset` has no price, the calculator says it is not in the total.
+
 ## Contact form
 
 The form is made in Tally, and its ID (the last part of `tally.so/r/ID`) is `tallyFormId` in `src/config.json`. Change questions and texts in Tally; the site needs no update.

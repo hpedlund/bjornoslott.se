@@ -56,7 +56,53 @@ function fill(box, prices) {
   return complete;
 }
 
+// The lines of the bill as [text, amount]. An amount is null when the list has no price for it
+export function bill(prices, { year, guests, heaters, lusthuset }) {
+  const season = prices.get(year);
+  const people = season.price * guests;
+  const lines = [people < season.min
+    ? [`Minimiavgift ${year}`, season.min]
+    : [`${guests} ${guests === 1 ? 'gäst' : 'gäster'} × ${kr(season.price)}`, people]];
+  lines.push(['Bokningsavgift', prices.get('bokningsavgift').price]);
+  const heater = prices.get('gasolvärmare');
+  if (heaters && heater) lines.push([`${heaters} gasolvärmare × ${kr(heater.price)}`, heater.price * heaters]);
+  if (lusthuset) lines.push(['Bröllopsnatt i Lusthuset', prices.get('lusthuset')?.price ?? null]);
+  return { lines, total: lines.reduce((sum, [, n]) => sum + n, 0) };
+}
+
+function calculator(form, prices) {
+  const years = seasons(prices).map(([year]) => year);
+  if (!years.length || !prices.has('bokningsavgift')) return;
+  const { year, guests, heaters, lusthuset } = form.elements;
+  year.replaceChildren(...years.map((y) => new Option(y, y)));
+  form.querySelector('[data-tillval]').hidden = !prices.has('gasolvärmare');
+  const [body, total, note] = ['tbody', 'tfoot td', '.note'].map((s) => form.querySelector(s));
+  const update = () => {
+    const bad = !guests.checkValidity() ? 'Skriv antalet gäster, från 1 till 350.'
+      : !heaters.checkValidity() ? 'Skriv antalet gasolvärmare, från 0 till 50.' : '';
+    form.querySelector('table').hidden = !!bad;
+    note.textContent = bad;
+    if (bad) return;
+    const n = +guests.value;
+    const sum = bill(prices, { year: year.value, guests: n, heaters: +heaters.value, lusthuset: lusthuset.checked });
+    body.replaceChildren(...sum.lines.map(([text, price]) => row([text, price === null ? 'fråga oss' : kr(price)])));
+    total.textContent = kr(sum.total);
+    note.textContent = [
+      sum.lines[0][0].startsWith('Minimi') && 'Med så få gäster gäller minimiavgiften.',
+      n > 160 && 'Vi har stolar för 160 gäster. Resten ordnar ni själva.',
+      sum.lines.some(([, price]) => price === null) && 'Priset för Lusthuset är inte med i summan.',
+      'Mat, dryck och musik ordnar ni själva och ingår inte.',
+    ].filter(Boolean).join(' ');
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+  form.hidden = false;
+}
+
 function show(prices) {
+  const form = document.getElementById('raknare');
+  if (form) calculator(form, prices);
   for (const block of document.querySelectorAll('[data-priser-block]')) {
     const status = block.previousElementSibling;
     const ok = fill(block, prices);
