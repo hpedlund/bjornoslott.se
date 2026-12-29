@@ -17,7 +17,11 @@ const tables = (centres, seats) => centres.map(([x, y]) => ({ x, y, seats }));
 const barn = [
   box(0, 0, LENGTH, DEPTH, 'floor'),
   box(1018, 0, 81, DEPTH, 'stage', 'Scen'),
-  box(525, -9, 149, 14, 'door'),
+  // Wooden floor, except for the crossing between the two large doors
+  box(525, 2, 149, DEPTH - 4, 'crossing'),
+  box(540, -9, 119, 14, 'door'),
+  box(540, DEPTH - 5, 119, 14, 'door'),
+  box(212, -9, 70, 14, 'door'),
   box(-9, 148, 14, 52, 'door'), // to the kitchen
   // The bar is fixed, with two fridges behind it
   box(8, 218, 28, 54, 'zone'),
@@ -28,7 +32,7 @@ const barn = [
 const PLANS = {
   oversikt: {
     turnedScale: 1.4,
-    text: 'Skiss över logen och gården. Logen är ett långt rum med scen i ena kortänden och en port på långsidan mot gården. På gården står ett träd med ljusslingor. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord, kyl, frys och arbetsbänk. Köket har en dörr till logen och en dörr ut. Längre bort i flygeln finns ett förråd och tre toaletter, två mindre och en större, med egen dörr från gården.',
+    text: 'Skiss över logen och gården. Logen är ett långt rum med scen i ena kortänden och portar på båda långsidorna. På gården står ett träd med ljusslingor. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord, kyl, frys och arbetsbänk. Köket har en dörr till logen och en dörr ut. Längre bort i flygeln finns ett förråd och tre toaletter, två mindre och en större, med egen dörr från gården.',
     area: [-491, -590, 1604, 957],
     boxes: [
       box(-477, -413, 476, 766, 'other'),
@@ -40,15 +44,17 @@ const PLANS = {
       box(-393, -45, 250, 90, 'text', 'Kök', 40),
       box(-366, 65, 52, 250, 'table'),
       box(-222, 65, 52, 250, 'table'),
-      // Along the wall to Logen: fridge, freezer, the door and the counter
-      box(-59, -48, 48, 52, 'table'),
-      box(-59, 12, 48, 52, 'table'),
-      box(-59, 212, 48, 129, 'table'),
+      // Along the wall to Logen: worktops, fridge, freezer, the door and a counter. The sink is opposite
+      box(-59, -52, 48, 88, 'table'),
+      box(-59, 42, 48, 46, 'table'),
+      box(-59, 92, 48, 46, 'table'),
+      box(-59, 212, 48, 84, 'table'),
+      box(-471, 235, 48, 106, 'table'),
       box(-9, -413, 14, 86, 'door'),
       ...barn.map((b) => (b.label[0] ? { ...b, size: 30 } : b)),
-      box(-306, 346, 86, 14, 'door'),
+      box(-164, 346, 86, 14, 'door'),
       box(160, 90, 400, 170, 'text', ['Logen', '300 m²'], 44),
-      box(480, -110, 240, 80, 'text', 'Port', 34),
+      box(480, -90, 240, 60, 'text', 'Port', 34),
       box(60, -330, 380, 100, 'text', 'Gården', 44),
     ],
     tree: { x: 739, y: -478, r: 98, label: ['Träd med', 'ljusslingor'], size: 30 },
@@ -66,10 +72,10 @@ const PLANS = {
     tables: tables([[743, 74], [854, 60], [962, 82], [745, 184], [855, 168], [966, 189], [745, 295], [855, 278], [962, 297]], 6),
   },
   stort: {
-    text: 'Skiss över ett bröllop med 160 gäster. Åtta långbord med tjugo platser står på båda sidor om ett dansgolv i mitten, innanför porten. Baren står i ena kortänden och scenen i den andra.',
+    text: 'Skiss över ett bröllop med 160 gäster. Åtta långbord med tjugo platser står på båda sidor om gången mellan portarna. Baren står i ena kortänden med dansgolvet framför sig, och scenen i den andra.',
     area: [-14, -20, LENGTH + 28, DEPTH + 34],
-    boxes: [...barn, box(537, 100, 124, 241, 'dance', 'Dansgolv')],
-    boards: [230, 715].flatMap((x) => [44, 132, 221, 309].map((y) => [x, y])),
+    boxes: [...barn, box(112, 14, 134, 184, 'dance', 'Dansgolv')],
+    boards: [258, 715].flatMap((x) => [44, 132, 221, 309].map((y) => [x, y])),
   },
 };
 
