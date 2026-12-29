@@ -44,12 +44,13 @@ const PLANS = {
       box(-393, -45, 250, 90, 'text', 'Kök', 40),
       box(-366, 65, 52, 250, 'table'),
       box(-222, 65, 52, 250, 'table'),
-      // Along the wall to Logen: worktops, fridge, freezer, the door and a counter. The sink is opposite
+      // Along the wall to Logen: worktops, fridge, freezer, the door and a counter. The sink and the glass-fronted fridge are opposite
       box(-59, -52, 48, 88, 'table'),
       box(-59, 42, 48, 46, 'table'),
       box(-59, 92, 48, 46, 'table'),
       box(-59, 212, 48, 84, 'table'),
       box(-471, 235, 48, 106, 'table'),
+      box(-471, 160, 48, 66, 'table'),
       box(-9, -413, 14, 86, 'door'),
       ...barn.map((b) => (b.label[0] ? { ...b, size: 30 } : b)),
       box(-164, 346, 86, 14, 'door'),
