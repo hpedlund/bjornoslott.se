@@ -111,6 +111,8 @@ a:hover{text-decoration-thickness:2px}
 .doors a:hover strong::after,.doors a:focus-visible strong::after{color:#fff}
 .doors a:focus-visible{outline-offset:-3px;outline-color:#fff}
 
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px clamp(24px,4vw,64px);margin-block:24px}
+
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px clamp(20px,3vw,48px)}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .facts dd{margin:0;font:600 clamp(32px,3.6vw,46px)/1.05 Alegreya,Georgia,serif}

@@ -142,7 +142,7 @@ ${body.trim()}
     <h2>Björnö Slott</h2>
     <p>Björnö Säteri 101<br>395 98 Läckeby</p>
     <p>Björnö Slott AB<br>Org.nr 556788-6360</p>
-    <p><a href="/hitta-hit/">Hitta hit</a></p>
+    <p><a href="/hitta-hit/">Hitta hit och bo över</a></p>
   </div>
   <div>
     <h2>Ring oss</h2>
