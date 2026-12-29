@@ -182,6 +182,26 @@ form.login .button{justify-self:start}
 .calculator td.num{text-align:right;padding-left:16px}
 .calculator tfoot :is(th,td){font:600 28px/1.2 Alegreya,Georgia,serif;border:0;padding-top:16px}
 .calculator .note{margin-top:8px}
+.plan{display:block;width:100%;height:auto;font-family:"Alegreya Sans","Gill Sans",sans-serif;font-weight:500;text-anchor:middle;fill:var(--ink)}
+.plan :is(rect,circle){stroke:var(--manor);stroke-width:1.5}
+.plan .floor{fill:#fff;stroke-width:4}
+.plan .other{fill:var(--manor-pale)}
+.plan .room,.plan .zone{fill:#d3dde3}
+.plan .stage{fill:var(--manor)}
+.plan .accent{fill:var(--window);stroke:none}
+.plan .door{fill:var(--window);stroke:none}
+.plan .dance{fill:#fff;stroke-dasharray:7 6}
+.plan .tree{fill:#cfdcc8;stroke:#5d7a52}
+.plan .table{fill:#fff}
+.plan .chair{fill:var(--manor);stroke:none}
+.plan .light{fill:#fff}
+.plan.tall{display:none;max-width:420px}
+#planlosning .plan.long{max-width:980px}
+.layout{margin:0}
+.layout+.layout{margin-top:56px}
+.layout figcaption{font-size:inherit;color:inherit;margin:0 0 20px}
+.layout figcaption p{margin-top:6px}
+@media(max-width:700px){.plan.long{display:none}.plan.tall{display:block}}
 blockquote{margin:0;font:italic 400 22px/1.5 Alegreya,Georgia,serif}
 blockquote p+p{margin-top:16px}
 

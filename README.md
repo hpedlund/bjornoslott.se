@@ -41,6 +41,8 @@ Prices come from the Google Sheet "Priser" and are never stored here. Visitors' 
 
 Pages use prices with `<price of="2027">`, `<price of="2027" get="min">` and `<price-table>`, inside `<prices>...</prices>`. If the sheet can't be read, or a price in the block is missing, visitors see a message asking them to get in touch. Passed seasons are hidden from the table.
 
+`<floor-plan name="oversikt">` draws a sketch of Logen. The sketches (`oversikt`, `mindre`, `stort`) are described in `src/plans.mjs`.
+
 `<price-calculator>` adds up a wedding from the season, `Bokningsavgift`, `Gasolvärmare` and `Lusthuset` in the same sheet. While `Lusthuset` has no price, the calculator says it is not in the total.
 
 ## Contact form
