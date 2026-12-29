@@ -394,5 +394,140 @@
    960,
    1920
   ]
+ },
+ "brudpar-i-parken": {
+  "width": 2184,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "dessert-hallon": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "dessert-jordgubb": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "bukett-i-handen": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "bubbel": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "vigselgaster": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "bok-om-kalmar": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "utsikt-fran-slottet": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "hast-pa-bete": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "tilltugg": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "stallvagg": {
+  "width": 2479,
+  "height": 1653,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "varmratt": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "vetefalt": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "kastanjelov": {
+  "width": 2576,
+  "height": 1717,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "tarta": {
+  "width": 1717,
+  "height": 2576,
+  "widths": [
+   480,
+   960,
+   1717
+  ]
  }
 }
