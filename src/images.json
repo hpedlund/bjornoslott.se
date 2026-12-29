@@ -129,15 +129,6 @@
    640
   ]
  },
- "lusthuset": {
-  "width": 4608,
-  "height": 3072,
-  "widths": [
-   480,
-   960,
-   1920
-  ]
- },
  "fagelhuset": {
   "width": 4608,
   "height": 3072,
@@ -645,6 +636,14 @@
    480,
    960,
    1920
+  ]
+ },
+ "lusthuset-sang": {
+  "width": 775,
+  "height": 968,
+  "widths": [
+   480,
+   775
   ]
  }
 }
