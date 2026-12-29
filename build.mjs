@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { layout } from './src/layout.mjs';
+import { floorPlan } from './src/plans.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const at = (...p) => join(root, ...p);
@@ -82,6 +83,7 @@ for (const file of files(at('src/pages')).sort()) {
     .replace(/<price\s([^>]*)>/g, (_, a) => price(attrs(a)))
     .replace('<price-table>', priceTable)
     .replace('<price-calculator>', calculator)
+    .replace(/<floor-plan name="(\w+)">/g, (_, name) => floorPlan(name))
     .replace(/<prices>([\s\S]*?)<\/prices>/g, (_, inner) => pricesBlock(inner))
     .replace('<wedding-next>', wedding)
     .replace('<contact-form>', contactForm)
