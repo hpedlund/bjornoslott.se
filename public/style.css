@@ -38,12 +38,12 @@ a:hover{text-decoration-thickness:2px}
 .menu-small{display:none}
 
 .hero{position:relative;color:#fff;background:#2d62a3}
-.hero img{width:100%;height:min(82vh,780px);object-fit:cover;object-position:50% 100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#17406fcc,#17406f99 38%,#17406f00 62%)}
-@media(min-width:861px){.hero::after{background:linear-gradient(90deg,#122f52cc,#122f5299 32%,#122f5200 58%),linear-gradient(#17406f99,#17406f00 55%)}}
-.hero>div{position:absolute;z-index:1;inset:clamp(28px,6vw,72px) var(--gutter) auto}
+.hero img{width:100%;height:min(82vh,780px);object-fit:cover;object-position:50% 38%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10202cee 12%,#10202cb3 42%,#10202c00 66%)}
+@media(min-width:861px){.hero::after{background:radial-gradient(ellipse 72% 95% at 0 100%,#10202cf0 25%,#10202cb3 52%,#10202c00)}}
+.hero>div{position:absolute;z-index:1;inset:auto var(--gutter) clamp(28px,4vw,56px)}
 .hero p{font-size:clamp(20px,1.9vw,25px);line-height:1.4;max-width:34ch;margin-top:16px}
-.hero h1{max-width:15ch}
+.hero h1{max-width:20ch}
 
 /* A photo across the whole page with the text in its lower left corner */
 .intro,.scene{position:relative;display:grid;align-items:end;background:var(--manor);color:#fff;height:clamp(440px,68vh,660px)}
@@ -183,7 +183,6 @@ blockquote p+p{margin-top:16px}
 .bottom li{padding-block:3px}
 
 @media(max-width:860px){
-  .photos .alone{grid-column:1/-1}
   .menu{display:none}
   .menu-small{display:block}
   .menu-small summary{list-style:none;cursor:pointer;padding:10px 18px;border:1px solid var(--ink);border-radius:3px;font-weight:500}

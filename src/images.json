@@ -529,5 +529,131 @@
    960,
    1717
   ]
+ },
+ "allen": {
+  "width": 1439,
+  "height": 2180,
+  "widths": [
+   480,
+   960,
+   1439
+  ]
+ },
+ "kakelugn": {
+  "width": 1464,
+  "height": 2337,
+  "widths": [
+   480,
+   960,
+   1464
+  ]
+ },
+ "kruka": {
+  "width": 1503,
+  "height": 2269,
+  "widths": [
+   480,
+   960,
+   1503
+  ]
+ },
+ "lindar": {
+  "width": 1579,
+  "height": 2235,
+  "widths": [
+   480,
+   960,
+   1579
+  ]
+ },
+ "logen-ljus": {
+  "width": 1599,
+  "height": 2414,
+  "widths": [
+   480,
+   960,
+   1599
+  ]
+ },
+ "lusthuset-sommar": {
+  "width": 1599,
+  "height": 2414,
+  "widths": [
+   480,
+   960,
+   1599
+  ]
+ },
+ "orangeriet": {
+  "width": 2253,
+  "height": 1479,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "ridhuset-balkar": {
+  "width": 1429,
+  "height": 2331,
+  "widths": [
+   480,
+   960,
+   1429
+  ]
+ },
+ "slottet-flygeln": {
+  "width": 2299,
+  "height": 1421,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "slottet-vid-vattnet": {
+  "width": 1508,
+  "height": 2153,
+  "widths": [
+   480,
+   960,
+   1508
+  ]
+ },
+ "smedjan": {
+  "width": 2339,
+  "height": 1426,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "stallet-inne": {
+  "width": 2127,
+  "height": 1513,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "trappan": {
+  "width": 2281,
+  "height": 1553,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
+ },
+ "vigselplats-utsikt": {
+  "width": 2384,
+  "height": 1541,
+  "widths": [
+   480,
+   960,
+   1920
+  ]
  }
 }
