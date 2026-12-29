@@ -192,7 +192,6 @@ form.login .button{justify-self:start}
 .plan .accent{fill:var(--window);stroke:none}
 .plan .door{fill:var(--window);stroke:none}
 .plan .dance{fill:#fff;stroke-dasharray:7 6}
-.plan .tree{fill:#cfdcc8;stroke:#5d7a52}
 .plan .table{fill:#fff}
 .plan .chair{fill:var(--manor);stroke:none}
 .plan .light{fill:#fff}
