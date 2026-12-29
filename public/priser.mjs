@@ -78,7 +78,7 @@ function calculator(form, prices) {
   form.querySelector('[data-tillval]').hidden = !prices.has('gasolvärmare');
   const [body, total, note] = ['tbody', 'tfoot td', '.note'].map((s) => form.querySelector(s));
   const update = () => {
-    const bad = !guests.checkValidity() ? 'Skriv antalet gäster, från 1 till 180.'
+    const bad = !guests.checkValidity() ? 'Skriv antalet gäster, från 1 till 350.'
       : !heaters.checkValidity() ? 'Skriv antalet gasolvärmare, från 0 till 50.' : '';
     form.querySelector('table').hidden = !!bad;
     note.textContent = bad;
@@ -89,6 +89,7 @@ function calculator(form, prices) {
     total.textContent = kr(sum.total);
     note.textContent = [
       sum.lines[0][0].startsWith('Minimi') && 'Med så få gäster gäller minimiavgiften.',
+      n > 180 && 'Omkring 180 gäster kan sitta till bords samtidigt.',
       n > 160 && 'Vi har stolar för 160 gäster. Resten ordnar ni själva.',
       sum.lines.some(([, price]) => price === null) && 'Priset för Lusthuset är inte med i summan.',
       'Mat, dryck och musik ordnar ni själva och ingår inte.',
