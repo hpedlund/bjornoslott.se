@@ -12,21 +12,31 @@ const barn = [
   box(0, 0, LENGTH, DEPTH, 'floor'),
   box(1018, 0, 81, DEPTH, 'stage', 'Scen'),
   box(525, -9, 149, 14, 'door'),
+  // The bar is fixed, with two fridges behind it
+  box(8, 218, 28, 54, 'zone'),
+  box(8, 283, 28, 54, 'zone'),
+  box(44, 214, 56, 127, 'accent', 'Bar'),
 ];
 
 const PLANS = {
   oversikt: {
     turnedScale: 1.4,
-    text: 'Skiss över logen och gården. Logen är ett långt rum med scen i ena kortänden och en port på långsidan mot gården. På gården står ett träd med ljusslingor. Toaletterna ligger i flygeln bredvid, med egen dörr från gården.',
+    text: 'Skiss över logen och gården. Logen är ett långt rum med scen i ena kortänden och en port på långsidan mot gården. På gården står ett träd med ljusslingor. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord och en arbetsbänk. Längre bort i flygeln finns ett förråd och tre toaletter, två mindre och en större, med egen dörr från gården.',
     area: [-491, -590, 1604, 957],
     boxes: [
       box(-477, -413, 476, 766, 'other'),
-      box(-404, -327, 403, 143, 'room', 'WC', 36),
+      box(-404, -327, 110, 143, 'room', 'WC', 34),
+      box(-294, -327, 110, 143, 'room', 'WC', 34),
+      box(-184, -327, 183, 143, 'room', 'WC', 34),
+      box(-477, -184, 476, 124, 'other', 'Förråd', 26),
+      box(-477, -60, 476, 413, 'room'),
+      box(-400, -45, 250, 90, 'text', 'Kök', 40),
+      box(-400, 80, 250, 52, 'table'),
+      box(-400, 200, 250, 52, 'table'),
+      box(-61, -46, 50, 385, 'table'),
       box(-9, -413, 14, 86, 'door'),
-      ...barn.slice(0, 1),
-      box(1018, 0, 81, DEPTH, 'stage', 'Scen', 32),
-      barn[2],
-      box(100, 90, 400, 170, 'text', ['Logen', '300 m²'], 44),
+      ...barn.map((b) => (b.label[0] ? { ...b, size: 30 } : b)),
+      box(160, 90, 400, 170, 'text', ['Logen', '300 m²'], 44),
       box(480, -110, 240, 80, 'text', 'Port', 34),
       box(60, -330, 380, 100, 'text', 'Gården', 44),
     ],
@@ -39,7 +49,6 @@ const PLANS = {
       ...barn,
       box(12, 12, 187, 128, 'zone', 'Fotohörna'),
       box(294, 12, 218, 128, 'zone', ['Lounge', 'och', 'gästbok']),
-      box(12, 206, 74, 135, 'accent', 'Bar'),
       box(285, 209, 227, 132, 'dance', 'Dansgolv'),
       box(537, 265, 124, 76, 'zone', ['Kaffe', 'och', 'dessert'], 18),
     ],
@@ -48,8 +57,8 @@ const PLANS = {
   stort: {
     text: 'Skiss över ett bröllop med 160 gäster. Tjugo runda bord med åtta platser står på båda sidor om ett dansgolv i mitten, innanför porten. Baren står i ena kortänden och scenen i den andra.',
     area: [-14, -20, LENGTH + 28, DEPTH + 34],
-    boxes: [...barn, box(12, 206, 74, 135, 'accent', 'Bar'), box(537, 100, 124, 241, 'dance', 'Dansgolv')],
-    tables: tables([130, 242, 354, 466, 731, 846, 961].flatMap((x, i) => [59, 176, 294].map((y) => [x, y]).slice(0, i ? 3 : 2)), 8),
+    boxes: [...barn, box(537, 100, 124, 241, 'dance', 'Dansgolv')],
+    tables: tables([[122, 54], [122, 160], ...[242, 354, 466, 731, 846, 961].flatMap((x) => [59, 176, 294].map((y) => [x, y]))], 8),
   },
 };
 

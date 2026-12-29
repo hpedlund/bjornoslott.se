@@ -196,7 +196,7 @@ form.login .button{justify-self:start}
 .plan .chair{fill:var(--manor);stroke:none}
 .plan .light{fill:#fff}
 .plan.tall{display:none;max-width:420px}
-#planlosning .plan.long{max-width:980px}
+#planlosning .plan.long{max-width:1100px}
 .layout{margin:0}
 .layout+.layout{margin-top:56px}
 .layout figcaption{font-size:inherit;color:inherit;margin:0 0 20px}
