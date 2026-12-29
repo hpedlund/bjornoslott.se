@@ -187,6 +187,7 @@ form.login .button{justify-self:start}
 .plan .floor{fill:#fff;stroke-width:4}
 .plan .other{fill:var(--manor-pale)}
 .plan .room,.plan .zone{fill:#d3dde3}
+.plan .crossing{fill:#e6e6e4;stroke:none}
 .plan .stage{fill:var(--manor)}
 .plan .accent{fill:var(--window);stroke:none}
 .plan .door{fill:var(--window);stroke:none}
