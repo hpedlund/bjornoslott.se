@@ -32,14 +32,13 @@ const barn = [
 const PLANS = {
   oversikt: {
     turnedSize: 34,
-    text: 'Skiss över logen och innergården. Logen är ett långt rum med scen i ena kortänden och portar på båda långsidorna. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord, kyl, frys och arbetsbänk. Köket har en dörr till logen och en dörr ut. Längre bort i flygeln finns ett förråd och tre toaletter, två mindre och en större, med egen dörr från innergården.',
+    text: 'Skiss över logen och innergården. Logen är ett långt rum med scen i ena kortänden och portar på båda långsidorna. Baren står i andra kortänden. Bakom den, i flygeln, ligger köket med två långbord, kyl, frys och arbetsbänk. Köket har en dörr till logen och en dörr ut. Längre bort i flygeln finns tre toaletter, två mindre och en större, med egen dörr från innergården.',
     area: [-265, -427, 1378, 794],
     boxes: [
       box(-251, -413, 250, 766, 'other'),
       box(-216, -327, 62, 143, 'room', 'WC'),
       box(-154, -327, 62, 143, 'room', 'WC'),
       box(-92, -327, 91, 143, 'room', 'WC'),
-      box(-251, -184, 250, 124, 'other', 'Förråd'),
       box(-251, -60, 250, 413, 'room'),
       box(-218, -45, 150, 90, 'text', 'Kök'),
       box(-179, 65, 34, 230, 'table', '5'),
