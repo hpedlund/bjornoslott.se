@@ -23,6 +23,8 @@ python3 -m http.server -d dist 8000     # then open http://localhost:8000
 
 This repository is public. Never put enquiries, passwords, names of guests or original photos in it. Name photos after what they show, not who.
 
+The English page is `src/pages/en/index.html`. When facts change on the Swedish wedding pages, change them there too.
+
 ## Wedding dates
 
 Dates come from the Google Sheet "Lediga datum". Visitors' browsers read it directly, so changes show without a new build.
@@ -49,7 +51,7 @@ Pages use prices with `<price of="2027">`, `<price of="2027" get="min">` and `<p
 
 The form is made in Tally, and its ID (the last part of `tally.so/r/ID`) is `tallyFormId` in `src/config.json`. Change questions and texts in Tally; the site needs no update.
 
-When a visitor clicks a date, the site fills in two hidden fields: `datum` (the date) and `arende` (the first question's answer). `arende` must match the option "Bröllop eller fest" exactly, so if you rename that option, change it in `public/kontakt.js` too.
+The site fills in three hidden fields: `datum` (the date a visitor clicked), `arende` (the first question's answer) and `detalj` (more about what they clicked, such as a viewing). Links choose them with `/kontakt/?arende=visning`; the choices are listed in `public/kontakt.js`. `arende` must match an option in the form exactly, so if you rename an option, change it there too.
 
 ## Publishing on GitHub Pages
 

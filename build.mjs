@@ -79,7 +79,10 @@ for (const file of files(at('src/pages')).sort()) {
   const slug = relative(at('src/pages'), file).replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '');
   page.path = slug === '404' ? '/404.html' : slug ? `/${slug}/` : '/';
   const body = source.slice(head[0].length)
-    .replace(/<photo\s([^>]*)>/g, (_, a) => photo(attrs(a)))
+    .replace(/<photo\s([^>]*)>/g, (_, a) => {
+      const img = photo(attrs(a));
+      return page.enlarge ? `<a href="/img/${attrs(a).name}-${photos[attrs(a).name].widths.at(-1)}.webp">${img}</a>` : img;
+    })
     .replace(/<price\s([^>]*)>/g, (_, a) => price(attrs(a)))
     .replace('<price-table>', priceTable)
     .replace('<price-calculator>', calculator)

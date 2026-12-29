@@ -209,6 +209,19 @@ form.login .button{justify-self:start}
 blockquote{margin:0;font:italic 400 22px/1.5 Alegreya,Georgia,serif}
 blockquote p+p{margin-top:16px}
 
+.steps{padding-left:1.3em}
+.steps li{padding-left:.3em}
+.steps li+li{margin-top:12px}
+.steps li::marker{font:600 1.15em Alegreya,Georgia,serif;color:var(--window)}
+
+.viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#10202c;color:#fff;overflow:hidden}
+.viewer::backdrop{background:#10202c}
+.viewer img{width:100%;height:calc(100% - 76px);object-fit:contain}
+.viewer div{height:76px;display:flex;justify-content:center;align-items:center;gap:12px}
+.viewer button{font:500 18px/1.2 "Alegreya Sans",sans-serif;color:#fff;background:none;border:1px solid #fff;border-radius:3px;padding:12px 16px;cursor:pointer}
+.viewer button:hover{background:#fff;color:#10202c}
+.viewer :focus-visible{outline-color:#fff}
+
 .bottom{background:var(--manor);color:#fff;padding:clamp(36px,4.5vw,64px) var(--gutter);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .band.manor+.bottom,main:has(>.manor:last-child)+.bottom{border-top:1px solid #ffffff40}
 .bottom h2{font-size:24px;margin-bottom:10px}
@@ -221,6 +234,8 @@ blockquote p+p{margin-top:16px}
   .menu-small{display:block}
   .menu-small summary{list-style:none;cursor:pointer;padding:10px 18px;border:1px solid var(--ink);border-radius:3px;font-weight:500}
   .menu-small summary::-webkit-details-marker{display:none}
+  .menu-small summary{min-width:92px;text-align:center}
+  .menu-small[open] .closed,.menu-small:not([open]) .open{display:none}
   .menu-small[open] summary{background:var(--manor);border-color:var(--manor);color:#fff}
   @media(hover:hover){.menu-small summary:hover{background:var(--manor);border-color:var(--manor);color:#fff}}
   .menu-small nav{position:absolute;left:0;right:0;z-index:5;margin-top:22px;background:#fff;border-block:1px solid var(--line);padding:12px var(--gutter) 24px}
@@ -235,7 +250,7 @@ blockquote p+p{margin-top:16px}
   .intro::after,.scene::after{content:none}
   .intro-text,.scene>div{padding:30px var(--gutter) 34px}
   .intro img,.scene img{position:static;height:72vw}
-  .intro{display:flex;flex-direction:column-reverse}
+  .intro{display:flex;flex-direction:column-reverse;align-items:stretch}
   .section-menu ul{gap:0 22px}
   .contact{row-gap:36px}
   .contact .message{grid-area:auto}
@@ -258,8 +273,8 @@ blockquote p+p{margin-top:16px}
   .dates strong{font-size:22px}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
   .facts dd{font-size:30px}
-  .section-menu a{font-size:17px}
-  .section-menu ul{gap:0 15px}
+  .section-menu a{font-size:16px}
+  .section-menu ul{gap:0 13px}
   th,td{padding-right:12px}
 }
 

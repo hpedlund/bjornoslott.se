@@ -71,7 +71,9 @@
       : rows.reduce((m, r) => m.set(r.day.getFullYear(), [...(m.get(r.day.getFullYear()) || []), r]), new Map());
     const parts = [...years].map(([year, list]) => {
       const free = list.filter((r) => r.status === 'ledig').length;
-      const text = free ? `${free} ${free === 1 ? 'ledigt' : 'lediga'} datum` : 'Inga lediga datum i listan just nu';
+      const ask = el('a', '', 'Fråga oss om lediga datum');
+      ask.href = '/kontakt/?arende=fest';
+      const text = free ? `${free} ${free === 1 ? 'ledigt' : 'lediga'} datum` : ask;
       const section = el('section', 'year', el('header', '', el('h2', '', String(year)), el('p', '', text)), el('ul', 'dates', ...list.map(tile)));
       return section;
     });

@@ -13,7 +13,8 @@ const SECTIONS = {
     ['/fest-brollop/logen/', 'Logen'],
     ['/fest-brollop/parken/', 'Parken'],
     ['/fest-brollop/brollopsevenemang/', 'Priser'],
-    ['/fest-brollop/bokningar/', 'Lediga datum'],
+    ['/fest-brollop/bokningar/', 'Datum'],
+    ['/hitta-hit/', 'Gäster'],
   ],
   '/ridsport/': [
     ['/ridsport/', 'Stall och ridsport'],
@@ -73,7 +74,9 @@ function venue(config) {
 }
 
 export function layout({ page, body, config, photo, esc }) {
-  const section = Object.keys(SECTIONS).find((s) => page.path.startsWith(s));
+  const section = page.path === '/hitta-hit/' ? '/fest-brollop/' : Object.keys(SECTIONS).find((s) => page.path.startsWith(s));
+  const english = page.lang === 'en';
+  const swedish = english ? ' lang="sv"' : '';
   const url = config.url + page.path;
   const mainMenu = menu(MENU, page.path, section);
   const data = [venue(config)];
@@ -101,7 +104,7 @@ export function layout({ page, body, config, photo, esc }) {
 </header>`;
 
   return `<!doctype html>
-<html lang="sv">
+<html lang="${page.lang || 'sv'}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';${page.form ? " script-src 'self' https://tally.so;" : ''} img-src 'self' data:; connect-src 'self' https://docs.google.com; frame-src https://tally.so; form-action https://cloud.hippocrates.se; base-uri 'none'">
@@ -112,7 +115,7 @@ export function layout({ page, body, config, photo, esc }) {
 ${page.path === '/404.html' || !config.live ? '<meta name="robots" content="noindex">' : ''}
 ${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="sv_SE">
+<meta property="og:locale" content="${english ? 'en_GB' : 'sv_SE'}">
 <meta property="og:site_name" content="Björnö Slott">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
@@ -126,18 +129,18 @@ ${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">`}
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<a class="skip" href="#innehall">Hoppa till innehållet</a>
-<header class="top">
+<a class="skip" href="#innehall">${english ? 'Skip to content' : 'Hoppa till innehållet'}</a>
+<header class="top"${swedish}>
   <a class="logo" href="/"><img src="/img/logotyp.png" width="640" height="359" alt="Björnö Slott, startsida"></a>
   <nav class="menu" aria-label="Huvudmeny"><ul>${mainMenu}</ul></nav>
-  <details class="menu-small"><summary>Meny</summary><nav aria-label="Huvudmeny"><ul>${mainMenu}</ul></nav></details>
+  <details class="menu-small"><summary><span class="closed">Meny</span><span class="open">Stäng</span></summary><nav aria-label="Huvudmeny"><ul>${mainMenu}</ul></nav></details>
 </header>
 ${sectionMenu}
 <main id="innehall">
 ${intro}
 ${body.trim()}
 </main>
-<footer class="bottom">
+<footer class="bottom"${swedish}>
   <div>
     <h2>Björnö Slott</h2>
     <p>Björnö Säteri 101<br>395 98 Läckeby</p>
@@ -152,12 +155,14 @@ ${body.trim()}
   <div>
     <h2>Mer</h2>
     <ul>
+      <li><a href="/en/" lang="en">In English</a></li>
       <li><a href="https://www.facebook.com/bjornoslott.se/">Nyheter på Facebook</a></li>
       <li><a href="/ridsport/inloggning-stall/">Inloggning för stallkunder</a></li>
       <li><a href="/privacy-policy/">Så hanterar vi personuppgifter</a></li>
     </ul>
   </div>
 </footer>
+<script src="/meny.js" defer></script>
 ${page.script ? `<script src="/${page.script}" defer></script>` : ''}
 ${page.pricesUrl ? `<script type="module" src="/priser.mjs" data-priser="${esc(page.pricesUrl)}"></script>` : ''}
 </body>

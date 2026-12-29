@@ -1,5 +1,15 @@
 // Passes on what the visitor clicked to the form: a wedding date, a viewing or housing.
 {
+  // ?arende=... gives [text shown above the form, option in the form's first question, extra detail for whoever answers]
+  const SUBJECTS = {
+    __proto__: null,
+    fest: ['', 'Bröllop eller fest'],
+    visning: ['Ni vill boka en visning. Skriv gärna i meddelandet vilka dagar som passar er.', 'Bröllop eller fest', 'Vill boka visning'],
+    lusthuset: ['Ni har en fråga om bröllopsnatten i Lusthuset.', 'Bröllop eller fest', 'Lusthuset'],
+    stallplats: ['Du vill anmäla intresse för en stallplats.', 'Stallplats'],
+    boende: ['Du vill anmäla intresse för ett boende.', 'Boende', 'Permanent boende'],
+    stuga: ['Du har en fråga om stugorna på Öland.', 'Boende', 'Stugorna på Öland'],
+  };
   const query = new URLSearchParams(location.search);
   const date = query.get('datum');
   let text = '';
@@ -9,15 +19,11 @@
     const day = new Date(y, m - 1, d).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' });
     text = `Er förfrågan gäller ${day}.`;
     answers = `&datum=${date}&arende=${encodeURIComponent('Bröllop eller fest')}`;
-  } else if (query.get('arende') === 'visning') {
-    text = 'Ni vill boka en visning. Skriv gärna i meddelandet vilka dagar som passar er.';
-    answers = `&arende=${encodeURIComponent('Bröllop eller fest')}`;
-  } else if (query.get('arende') === 'boende') {
-    text = 'Du vill anmäla intresse för ett boende.';
-    answers = '&arende=Boende';
-  } else if (query.get('arende') === 'stuga') {
-    text = 'Du har en fråga om stugorna på Öland.';
-    answers = '&arende=Boende';
+  } else {
+    const [note, choice, detail] = SUBJECTS[query.get('arende')] || [];
+    if (note) text = note;
+    if (choice) answers = `&arende=${encodeURIComponent(choice)}`;
+    if (detail) answers += `&detalj=${encodeURIComponent(detail)}`;
   }
   if (text) {
     const note = document.getElementById('valt-datum');

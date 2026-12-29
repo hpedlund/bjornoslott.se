@@ -10,8 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageCms, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-WIDTHS = (480, 960, 1920)
-MAX_BYTES = {480: 60_000, 960: 180_000, 1920: 450_000}
+WIDTHS = (480, 960, 1280, 1920)
+MAX_BYTES = {480: 60_000, 960: 180_000, 1280: 260_000, 1920: 450_000}
 
 
 def convert(source, name):

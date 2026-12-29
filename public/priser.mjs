@@ -114,9 +114,10 @@ function show(prices) {
     if (fill(fact, prices)) continue;
     const link = document.createElement('a');
     link.href = '/kontakt/';
-    link.textContent = 'Kontakta oss';
+    const english = document.documentElement.lang === 'en';
+    link.textContent = english ? 'Contact us' : 'Kontakta oss';
     fact.querySelector('dd').replaceChildren(link);
-    fact.querySelector('dt').textContent = 'priset kunde inte laddas';
+    fact.querySelector('dt').textContent = english ? 'the price could not be loaded' : 'priset kunde inte laddas';
   }
 }
 
