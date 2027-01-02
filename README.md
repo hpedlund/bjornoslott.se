@@ -57,7 +57,7 @@ The site fills in three hidden fields: `datum` (the date a visitor clicked), `ar
 
 Google Tag Manager is fetched only after the visitor says yes, so nothing reaches Google before that. Its ID is `gtmId` in `src/config.json`. Without an ID, the question and the scripts are left out; then change the text in `src/pages/privacy-policy.html` too. `public/statistik.js` handles the answer.
 
-Set up Google Analytics as a Google tag in Tag Manager. The security settings in `src/layout.mjs` allow only Google Analytics there: advertising tags, custom HTML and other services are blocked until they are added, and need their own question to the visitor.
+The container is the one the old WordPress site uses. It holds Google Analytics (G-1DC1EK4YQ9), clicks on phone and email links, and Cookiebot. Cookiebot is switched off here, since this site asks the question itself; delete that tag in Tag Manager when the old site is gone. The security settings in `src/layout.mjs` allow only Google Analytics there: advertising tags, custom HTML and other services are blocked until they are added, and need their own question to the visitor.
 
 ## Publishing on GitHub Pages
 

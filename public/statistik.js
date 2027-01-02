@@ -25,7 +25,10 @@
     window.dataLayer = window.dataLayer || [];
     // Google's consent commands must be an arguments object, not an array
     function gtag() { window.dataLayer.push(arguments); }
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    // The container also serves the old WordPress site, where Cookiebot (this template) asks the question
+    window.dataLayer.push({ 'gtm.blocklist': ['cvt_57SF4'] });
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const script = document.createElement('script');
     script.async = true;
