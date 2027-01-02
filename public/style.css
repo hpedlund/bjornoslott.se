@@ -229,7 +229,17 @@ blockquote p+p{margin-top:16px}
 .bottom p+p{margin-top:10px}
 .bottom li{padding-block:3px}
 
+.bottom .link{font:inherit;color:#fff;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;cursor:pointer}
+.bottom .link:hover{text-decoration-thickness:2px}
+
+/* Lies over the page, so nothing moves when it opens or closes */
+.consent{position:fixed;z-index:8;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px 40px;padding:20px var(--gutter);background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 24px #10202c26}
+.consent p{max-width:72ch}
+.consent .actions{flex:none}
+
 @media(max-width:860px){
+  .consent{flex-direction:column;align-items:stretch;padding-block:16px}
+  .consent .button{flex:1}
   .menu{display:none}
   .menu-small{display:block}
   .menu-small summary{list-style:none;cursor:pointer;padding:10px 18px;border:1px solid var(--ink);border-radius:3px;font-weight:500}

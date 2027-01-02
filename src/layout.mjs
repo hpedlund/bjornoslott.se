@@ -103,11 +103,22 @@ export function layout({ page, body, config, photo, esc }) {
   ${page.photo ? photo({ name: page.photo, alt: page.photoAlt, sizes: '100vw', eager: true }) : ''}
 </header>`;
 
+  const google = config.gtmId ? ' https://www.googletagmanager.com https://*.google-analytics.com' : '';
+  const scripts = (page.form ? ' https://tally.so' : '') + (config.gtmId ? ' https://www.googletagmanager.com' : '');
+  // Shown by statistik.js until the visitor has answered. Yes and no must look the same and be equally easy
+  const consent = !config.gtmId ? '' : `
+<section class="consent" id="samtycke" aria-label="${english ? 'Cookies' : 'Kakor'}" hidden>
+  <p>${english
+    ? 'May we use Google Analytics cookies to see how the website is used? You can change your answer at any time under “Cookie settings” at the bottom of the page. <a href="/privacy-policy/">Read more (in Swedish)</a>'
+    : 'Får vi använda kakor från Google Analytics för att se hur webbplatsen används? Du kan ändra ditt svar när som helst under ”Kakinställningar” längst ner på sidan. <a href="/privacy-policy/">Läs mer</a>'}</p>
+  <div class="actions"><button class="button" type="button" value="nej">${english ? 'No, decline' : 'Nej, neka'}</button><button class="button" type="button" value="ja">${english ? 'Yes, allow' : 'Ja, tillåt'}</button></div>
+</section>`;
+
   return `<!doctype html>
 <html lang="${page.lang || 'sv'}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';${page.form ? " script-src 'self' https://tally.so;" : ''} img-src 'self' data:; connect-src 'self' https://docs.google.com; frame-src https://tally.so; form-action https://cloud.hippocrates.se; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';${scripts && ` script-src 'self'${scripts};`} img-src 'self' data:${google}; connect-src 'self' https://docs.google.com${google}${google && ' https://*.google.com'}; frame-src https://tally.so; form-action https://cloud.hippocrates.se; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
@@ -129,7 +140,7 @@ ${page.path === '/404.html' ? '' : `<link rel="canonical" href="${url}">`}
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<a class="skip" href="#innehall">${english ? 'Skip to content' : 'Hoppa till innehållet'}</a>
+<a class="skip" href="#innehall">${english ? 'Skip to content' : 'Hoppa till innehållet'}</a>${consent}
 <header class="top"${swedish}>
   <a class="logo" href="/"><img src="/img/logotyp.png" width="640" height="359" alt="Björnö Slott, startsida"></a>
   <nav class="menu" aria-label="Huvudmeny"><ul>${mainMenu}</ul></nav>
@@ -159,10 +170,12 @@ ${body.trim()}
       <li><a href="https://www.facebook.com/bjornoslott.se/">Nyheter på Facebook</a></li>
       <li><a href="/ridsport/inloggning-stall/">Inloggning för stallkunder</a></li>
       <li><a href="/privacy-policy/">Så hanterar vi personuppgifter</a></li>
+      ${config.gtmId ? `<li><button class="link" id="kakval" type="button"${english ? ' lang="en"' : ''} hidden>${english ? 'Cookie settings' : 'Kakinställningar'}</button></li>` : ''}
     </ul>
   </div>
 </footer>
 <script src="/meny.js" defer></script>
+${config.gtmId ? `<script src="/statistik.js" data-gtm="${esc(config.gtmId)}" defer></script>` : ''}
 ${page.script ? `<script src="/${page.script}" defer></script>` : ''}
 ${page.pricesUrl ? `<script type="module" src="/priser.mjs" data-priser="${esc(page.pricesUrl)}"></script>` : ''}
 </body>

@@ -53,6 +53,12 @@ The form is made in Tally, and its ID (the last part of `tally.so/r/ID`) is `tal
 
 The site fills in three hidden fields: `datum` (the date a visitor clicked), `arende` (the first question's answer) and `detalj` (more about what they clicked, such as a viewing). Links choose them with `/kontakt/?arende=visning`; the choices are listed in `public/kontakt.js`. `arende` must match an option in the form exactly, so if you rename an option, change it there too.
 
+## Visitor statistics
+
+Google Tag Manager is fetched only after the visitor says yes, so nothing reaches Google before that. Its ID is `gtmId` in `src/config.json`. Without an ID, the question and the scripts are left out; then change the text in `src/pages/privacy-policy.html` too. `public/statistik.js` handles the answer.
+
+Set up Google Analytics as a Google tag in Tag Manager. The security settings in `src/layout.mjs` allow only Google Analytics there: advertising tags, custom HTML and other services are blocked until they are added, and need their own question to the visitor.
+
 ## Publishing on GitHub Pages
 
 Every change on `main` is built and published by `.github/workflows/publish.yml`.
